@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank of Wolfrest — Rooted in Trust</title>
+  <meta name="claude:search" content="A one-page website for Bank of Wolfrest, a fictional community bank with a forest and wolf theme. Visitors browse account types, a rates table, a savings growth calculator, the bank's story, testimonials and branches filtered by region. It has a night-forest hero with a moon, fireflies and a howling wolf, pine greens with gold accents, and a light/dark mode switch. A static demo bank homepage with no login." />
+  <meta name="description" content="Bank of Wolfrest: a fictional community bank rooted deep in the forest." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="color-scheme" content="light dark" />
+  <!-- Apply the saved (or system) theme before the page paints, so it never flashes the wrong colors -->
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("wolfrest-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" title="Back to top">
+    <nav class="nav container">
+      <a href="#top" class="brand" aria-label="Bank of Wolfrest home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#2f4a32" stroke="#d9b45a" stroke-width="2"/>
+          <path d="M24 9 L33 22 H28 L35 31 H27 V38 H21 V31 H13 L20 22 H15 Z" fill="#d9b45a"/>
+        </svg>
+        <span class="brand-text">Bank of <strong>Wolfrest</strong></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#services">Accounts</a></li>
+        <li><a href="#rates">Rates</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#branches">Branches</a></li>
+        <li><a href="#contact" class="btn btn-small">Contact Us</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <!-- moon: shown in light mode -->
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+        <!-- sun: shown in dark mode -->
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-sky">
+      <div class="moon"></div>
+      <div class="fireflies" aria-hidden="true"></div>
+    </div>
+
+    <svg class="hero-forest" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+      <!-- far mountains -->
+      <path fill="#3c5a45" opacity="0.55" d="M0 260 L160 150 L300 230 L460 120 L640 240 L820 130 L1000 230 L1180 140 L1440 250 V420 H0Z"/>
+      <!-- back tree line -->
+      <g fill="#2c4634">
+        <path d="M0 300 L30 220 L60 300 L90 200 L120 300 L150 230 L180 300 L215 190 L250 300 L280 230 L310 300 L345 205 L380 300 L410 235 L440 300 L475 195 L510 300 L540 225 L570 300 L605 200 L640 300 L670 230 L700 300 L735 190 L770 300 L800 225 L830 300 L865 205 L900 300 L930 235 L960 300 L995 195 L1030 300 L1060 225 L1090 300 L1125 200 L1160 300 L1190 230 L1220 300 L1255 190 L1290 300 L1320 225 L1350 300 L1385 205 L1420 300 L1440 260 V420 H0Z"/>
+      </g>
+      <!-- front tree line -->
+      <g fill="#1b2e22">
+        <path d="M0 360 L40 250 L80 360 L120 270 L160 360 L210 230 L260 360 L300 280 L340 360 L390 240 L440 360 L480 275 L520 360 L570 235 L620 360 L660 280 L700 360 L750 245 L800 360 L840 270 L880 360 L930 230 L980 360 L1020 280 L1060 360 L1110 240 L1160 360 L1200 270 L1240 360 L1290 235 L1340 360 L1380 275 L1440 340 V420 H0Z"/>
+      </g>
+      <!-- howling wolf on a rock -->
+      <g fill="#122017">
+        <path d="M1040 360 Q1080 318 1150 322 Q1205 326 1230 360Z"/>
+        <path d="M1118 326 L1118 300 Q1116 284 1124 272 L1128 252 L1134 266 L1140 262 Q1146 270 1144 282 L1160 296 Q1176 300 1186 318 L1190 330 L1180 330 L1176 318 L1168 330 L1160 330 L1162 314 L1140 312 L1134 330 L1126 330 Z"/>
+      </g>
+    </svg>
+
+    <div class="hero-content container">
+      <p class="eyebrow">Est. 1887 · Deep in the Wolfrest Woods</p>
+      <h1>Banking with <em>roots</em><br />that run deep.</h1>
+      <p class="lead">For over a century, Bank of Wolfrest has guarded the savings of the valley like a wolf guards its den — patiently, loyally, and with an eye on the long winter ahead.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn">Explore Accounts</a>
+        <a href="#about" class="btn btn-ghost">Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div><span class="stat" data-count="139">0</span><span class="stat-label">Years rooted</span></div>
+      <div><span class="stat" data-count="42">0</span><span class="stat-label">Branches across the valley</span></div>
+      <div><span class="stat" data-count="86000">0</span><span class="stat-label">Members of the pack</span></div>
+      <div><span class="stat" data-count="1">0</span><span class="stat-label">Tree planted per new account</span></div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Accounts &amp; Services</p>
+        <h2>Shelter for every season</h2>
+        <p>Whether you're a cub opening your first account or an elder of the pack planning your retirement, there's a trail for you.</p>
+      </header>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🌲</div>
+          <h3>Evergreen Checking</h3>
+          <p>No monthly fees, no hidden thorns. A dependable everyday account that stays green all year round.</p>
+          <ul class="ticks">
+            <li>No minimum balance</li>
+            <li>Free debit card carved with your initials</li>
+            <li>Access at all 42 branches</li>
+          </ul>
+        </article>
+
+        <article class="card card-featured">
+          <span class="badge">Most popular</span>
+          <div class="card-icon" aria-hidden="true">🐺</div>
+          <h3>Den Savings</h3>
+          <p>Stash your stores for the winter. Interest that grows as steadily as old-growth timber.</p>
+          <ul class="ticks">
+            <li>4.10% APY on every balance</li>
+            <li>Round-up "acorn" savings</li>
+            <li>Goal tracking for every season</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🏡</div>
+          <h3>Cabin Home Loans</h3>
+          <p>From a lakeside cabin to a cottage in the pines, we'll help you put down roots of your own.</p>
+          <ul class="ticks">
+            <li>Fixed &amp; adjustable rates</li>
+            <li>Local loan rangers, not call centers</li>
+            <li>First-home buyer grants</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🍄</div>
+          <h3>Sprout Accounts</h3>
+          <p>A savings account for young ones, with fun milestones and a sapling planted in their name.</p>
+          <ul class="ticks">
+            <li>Ages 0–17</li>
+            <li>Parent co-ownership</li>
+            <li>Bonus interest on birthdays</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🪵</div>
+          <h3>Timberline Business</h3>
+          <p>For the woodworkers, trail guides, bakers and makers who keep the valley's economy humming.</p>
+          <ul class="ticks">
+            <li>Merchant services</li>
+            <li>Seasonal lines of credit</li>
+            <li>Dedicated business ranger</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🌙</div>
+          <h3>Moonrise Retirement</h3>
+          <p>Plan for the long, quiet evenings. IRAs and certificates built for a peaceful rest.</p>
+          <ul class="ticks">
+            <li>Traditional &amp; Roth IRAs</li>
+            <li>Certificate ladders</li>
+            <li>Free planning sessions</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RATES + CALCULATOR ============ -->
+  <section class="section section-dark" id="rates">
+    <div class="container rates-layout">
+      <div>
+        <p class="eyebrow">Today's Rates</p>
+        <h2>Rates that grow like moss — slow, steady, sure.</h2>
+        <table class="rates-table">
+          <thead>
+            <tr><th>Account</th><th>Term</th><th>APY</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Den Savings</td><td>—</td><td>4.10%</td></tr>
+            <tr><td>Acorn Certificate</td><td>6 months</td><td>4.35%</td></tr>
+            <tr><td>Oak Certificate</td><td>12 months</td><td>4.50%</td></tr>
+            <tr><td>Redwood Certificate</td><td>36 months</td><td>4.25%</td></tr>
+            <tr><td>Sprout Savings</td><td>—</td><td>5.00%</td></tr>
+          </tbody>
+        </table>
+        <p class="fineprint">Rates are entirely fictional, like the bank itself. Last updated at the turning of the leaves.</p>
+      </div>
+
+      <div class="calculator" aria-labelledby="calc-title">
+        <h3 id="calc-title">Watch your savings grow</h3>
+        <label for="deposit">Starting deposit</label>
+        <div class="input-wrap"><span>$</span><input type="number" id="deposit" value="1000" min="0" step="100" /></div>
+
+        <label for="monthly">Monthly addition</label>
+        <div class="input-wrap"><span>$</span><input type="number" id="monthly" value="100" min="0" step="10" /></div>
+
+        <label for="years">Years: <output id="years-out">5</output></label>
+        <input type="range" id="years" min="1" max="30" value="5" />
+
+        <label for="rate">Account</label>
+        <select id="rate">
+          <option value="4.10">Den Savings — 4.10%</option>
+          <option value="4.50">Oak Certificate — 4.50%</option>
+          <option value="5.00">Sprout Savings — 5.00%</option>
+        </select>
+
+        <div class="calc-result">
+          <span>Your den could hold</span>
+          <strong id="calc-total">$0</strong>
+          <div class="growth-tree" aria-hidden="true"><div id="tree-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container about-layout">
+      <div class="about-art" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="140" fill="#e8dcc0"/>
+          <rect x="135" y="170" width="30" height="80" fill="#6b4a2e"/>
+          <path d="M150 40 L210 120 H185 L230 175 H70 L115 120 H90 Z" fill="#2f4a32"/>
+          <path d="M150 70 L195 130 H175 L205 165 H95 L125 130 H105 Z" fill="#3e6343"/>
+          <g fill="#6b4a2e" opacity="0.5">
+            <path d="M60 250 Q150 230 240 250 L240 260 L60 260Z"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">Our Story</p>
+        <h2>It began with a lockbox under an old oak.</h2>
+        <p>In 1887, a trapper named Elias Wolfrest kept the valley's savings in an iron box buried beneath the great oak on Ridgeline Hollow. Neighbors trusted him because he never once missed a winter's payout.</p>
+        <p>That oak still stands outside our flagship branch, and so does that promise. We're a member-owned, community bank: every decision is made here in the valley, by people who know the trails you walk.</p>
+        <div class="values">
+          <div><strong>Loyal</strong><span>Like the pack, we never leave a member behind.</span></div>
+          <div><strong>Patient</strong><span>We think in decades, like the forest does.</span></div>
+          <div><strong>Green</strong><span>A tree planted for every account opened.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section section-moss">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">From the Pack</p>
+        <h2>Voices from the valley</h2>
+      </header>
+      <div class="quotes">
+        <blockquote>
+          <p>"They helped me buy my little cabin by Fernlake. Felt more like talking to a neighbor than a banker."</p>
+          <cite>— Mara, woodcarver</cite>
+        </blockquote>
+        <blockquote>
+          <p>"My daughter checks her Sprout account just to see how tall her tree has grown."</p>
+          <cite>— Tobias, trail guide</cite>
+        </blockquote>
+        <blockquote>
+          <p>"Forty years with Wolfrest. Through every winter, they've been there."</p>
+          <cite>— Old Henrik, beekeeper</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BRANCHES ============ -->
+  <section class="section" id="branches">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Find a Branch</p>
+        <h2>Every branch, a different tree</h2>
+      </header>
+      <div class="branch-filter" role="group" aria-label="Filter branches by region">
+        <button class="chip active" data-region="all">All</button>
+        <button class="chip" data-region="ridge">Ridgeline</button>
+        <button class="chip" data-region="lake">Lakeside</button>
+        <button class="chip" data-region="valley">Valley Floor</button>
+      </div>
+      <div class="branch-grid">
+        <div class="branch" data-region="ridge"><h3>Old Oak Flagship</h3><p>1 Ridgeline Hollow</p><p class="hours">Mon–Sat · 8am–5pm</p></div>
+        <div class="branch" data-region="ridge"><h3>Pinecrest</h3><p>48 Summit Trail</p><p class="hours">Mon–Fri · 9am–4pm</p></div>
+        <div class="branch" data-region="lake"><h3>Fernlake</h3><p>12 Shoreline Path</p><p class="hours">Mon–Sat · 9am–5pm</p></div>
+        <div class="branch" data-region="lake"><h3>Willow Cove</h3><p>7 Reedbank Lane</p><p class="hours">Tue–Sat · 10am–4pm</p></div>
+        <div class="branch" data-region="valley"><h3>Mosswood Market</h3><p>220 Market Square</p><p class="hours">Mon–Sat · 8am–6pm</p></div>
+        <div class="branch" data-region="valley"><h3>Birchford Mill</h3><p>3 Millrace Road</p><p class="hours">Mon–Fri · 9am–5pm</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-dark" id="contact">
+    <div class="container contact-layout">
+      <div>
+        <p class="eyebrow">Get in Touch</p>
+        <h2>Howl at us anytime.</h2>
+        <p>Questions about an account, a loan, or just which trail has the best autumn colors? We're happy to help.</p>
+        <ul class="contact-list">
+          <li><span>📞</span> 1-800-WOLFREST</li>
+          <li><span>✉️</span> hello@bankofwolfrest.example</li>
+          <li><span>📍</span> 1 Ridgeline Hollow, Wolfrest Valley</li>
+        </ul>
+      </div>
+      <div class="newsletter">
+        <h3>The Campfire Letter</h3>
+        <p>Seasonal saving tips and valley news, delivered once a moon.</p>
+        <p class="fineprint">This is a static demo — nothing is submitted or stored.</p>
+        <form id="newsletter-form" novalidate>
+          <label for="nl-name">First name</label>
+          <input type="text" id="nl-name" placeholder="Your name" />
+          <button type="submit" class="btn">Join the pack</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="brand brand-footer">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" fill="#2f4a32" stroke="#d9b45a" stroke-width="2"/>
+            <path d="M24 9 L33 22 H28 L35 31 H27 V38 H21 V31 H13 L20 22 H15 Z" fill="#d9b45a"/>
+          </svg>
+          <span class="brand-text">Bank of <strong>Wolfrest</strong></span>
+        </a>
+        <p>Rooted in trust since 1887.</p>
+      </div>
+      <div>
+        <h4>Accounts</h4>
+        <ul><li><a href="#services">Checking</a></li><li><a href="#services">Savings</a></li><li><a href="#services">Home Loans</a></li></ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul><li><a href="#about">Our Story</a></li><li><a href="#branches">Branches</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+    </div>
+    <p class="disclaimer container">Bank of Wolfrest is a fictional bank created for demonstration purposes. It is not a real financial institution and offers no real products or services. © <span id="year"></span> Bank of Wolfrest.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
